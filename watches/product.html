@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reference — Aurum Time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Inter+Tight:wght@300;400;500&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap mast-in">
+    <div class="mono">Est. 2019 · Geneva</div>
+    <a class="mast-brand" href="index.html">Aurum</a>
+    <div class="mono">Catalogue N° 04 — 2026</div>
+  </div>
+  <div class="wrap navrow">
+    <nav class="nav-links"><a href="shop.html">All references</a><a href="shop.html?cat=dress">Dress</a><a href="shop.html?cat=sport">Sport</a><a href="shop.html?cat=automatic">Automatic</a><a href="index.html#notes">Notes</a></nav>
+    <div class="nav-tools">
+      <a class="mono" href="https://wa.me/201063705088" target="_blank" rel="noopener">Enquiries</a>
+      <button class="iconbtn" id="cartBtn" aria-label="Cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 7h12l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H9a1.8 1.8 0 0 1-1.8-1.6Z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg><span class="cart-count" id="cartCount">0</span></button>
+      <button class="iconbtn menu-btn" id="menuBtn" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mmenu" id="mmenu">
+  <div class="mmenu-top"><span class="mono">Index</span><button class="iconbtn" id="menuClose" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <a href="shop.html">All references</a><a href="shop.html?cat=dress">Dress</a><a href="shop.html?cat=sport">Sport</a><a href="shop.html?cat=automatic">Automatic</a><a href="index.html#notes">Notes</a>
+  <a class="mmenu-wa" href="https://wa.me/201063705088" target="_blank" rel="noopener">Enquiries on WhatsApp</a>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="crumbs mono" style="padding-top:22px"><a href="index.html">Index</a><span>/</span><a href="shop.html">All references</a><span>/</span><span id="crumb">Reference</span></div>
+  </div>
+  <div class="pdp" id="pdp"></div>
+  <section class="rel">
+    <div class="wrap">
+      <div class="sec-head"><h2>Other references</h2><span class="mono">Same run, different case</span></div>
+      <div class="grid grid-3" id="related"></div>
+    </div>
+  </section>
+</main>
+<div class="mobile-buy" id="mobileBuy"></div>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand"><p>Aurum Time, Rue du Rhône 14, Geneva.<br>Assembled in Switzerland, shipped insured worldwide.</p></div>
+      <div class="ft-col"><span class="mono">Catalogue</span><a href="shop.html">All references</a><a href="shop.html?cat=dress">Dress</a><a href="shop.html?cat=sport">Sport</a><a href="shop.html?cat=automatic">Automatic</a></div>
+      <div class="ft-col"><span class="mono">Service</span><a href="index.html#notes">Notes from the bench</a><a href="https://wa.me/201063705088" target="_blank" rel="noopener">Enquiries</a><a href="tel:+201063705088">+20 106 370 5088</a></div>
+      <div class="ft-col"><span class="mono">Terms</span><a href="shop.html">Shipping &amp; returns</a><a href="shop.html">Warranty</a><a href="shop.html">Certificate</a></div>
+    </div>
+    <div class="ft-mark">AURUM</div>
+    <div class="ft-bot mono"><span>© 2026 Aurum Time</span><span>Catalogue N° 04 — Geneva</span></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <div class="drawer-head"><span class="mono">Cart <b id="cartQty" style="color:var(--ink)">0</b></span><button class="iconbtn" id="drawerClose" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="drawer-total"><span class="mono">Subtotal</span><strong id="cartTotal">$0</strong></div>
+    <p class="mono" style="font-size:9.5px">Insured shipping included · 30-day returns</p>
+    <a class="btn btn-ink" id="checkoutBtn" href="#" target="_blank" rel="noopener">Reserve on WhatsApp</a>
+  </div>
+</aside>
+<script src="img1.js"></script><script src="img2.js"></script><script src="img3.js"></script><script src="img4.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>var c=document.getElementById('crumb');if(c){var n=(location.search.split('id=')[1]||'').split('&')[0];var p=(window.DATA.products||[]).filter(function(x){return x.id===n})[0];if(p)c.textContent=p.name;}</script>
+</body>
+</html>
