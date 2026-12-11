@@ -99,10 +99,11 @@
     var _prices = P.map(function (p) { return p.price; });
     var pmax = Math.max.apply(null, _prices), pmin = Math.min.apply(null, _prices);
     var pStep = Math.max(100, Math.round((pmax - pmin) / 40 / 100) * 100);
-    state.max = pmax;
+    var sMin = Math.floor(pmin / pStep) * pStep, sMax = Math.ceil(pmax / pStep) * pStep;
+    state.max = sMax;
     var slider = document.getElementById('priceMax'), pOut = document.getElementById('priceOut');
-    if (slider) { slider.min = pmin; slider.max = pmax; slider.step = pStep; slider.value = pmax; }
-    if (pOut) pOut.textContent = money(pmax);
+    if (slider) { slider.min = sMin; slider.max = sMax; slider.step = pStep; slider.value = sMax; }
+    if (pOut) pOut.textContent = money(sMax);
     var cats = [{ id: 'all', name: 'All' }].concat(D.collections.filter(function (c) { return c.id !== 'all'; }).map(function (c) { return { id: c.id, name: c.name }; }));
     chips.innerHTML = cats.map(function (c) { return '<button class="' + (state.cat === c.id ? 'on' : '') + '" data-cat="' + c.id + '">' + esc(c.name) + '</button>'; }).join('');
     function paint() {
