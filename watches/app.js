@@ -96,11 +96,18 @@
     var params = new URLSearchParams(location.search);
     var state = { cat: params.get('cat') || 'all', sort: params.get('sort') || 'featured', q: '', view: 'list' };
     var chips = document.getElementById('chips');
+    var _prices = P.map(function (p) { return p.price; });
+    var pmax = Math.max.apply(null, _prices), pmin = Math.min.apply(null, _prices);
+    var pStep = Math.max(100, Math.round((pmax - pmin) / 40 / 100) * 100);
+    state.max = pmax;
+    var slider = document.getElementById('priceMax'), pOut = document.getElementById('priceOut');
+    if (slider) { slider.min = pmin; slider.max = pmax; slider.step = pStep; slider.value = pmax; }
+    if (pOut) pOut.textContent = money(pmax);
     var cats = [{ id: 'all', name: 'All' }].concat(D.collections.filter(function (c) { return c.id !== 'all'; }).map(function (c) { return { id: c.id, name: c.name }; }));
     chips.innerHTML = cats.map(function (c) { return '<button class="' + (state.cat === c.id ? 'on' : '') + '" data-cat="' + c.id + '">' + esc(c.name) + '</button>'; }).join('');
     function paint() {
       var list2 = P.filter(function (p) {
-        return (state.cat === 'all' || p.tags.indexOf(state.cat) > -1) &&
+        return p.price <= state.max && (state.cat === 'all' || p.tags.indexOf(state.cat) > -1) &&
           (!state.q || (p.name + ' ' + p.sub).toLowerCase().indexOf(state.q.toLowerCase()) > -1);
       });
       if (state.sort === 'low') list2.sort(function (a, b) { return a.price - b.price; });
@@ -121,6 +128,7 @@
     document.getElementById('search').addEventListener('input', function (e) { state.q = e.target.value.trim(); paint(); });
     var sort = document.getElementById('sort');
     sort.value = state.sort; sort.addEventListener('change', function () { state.sort = sort.value; paint(); });
+    if (slider) slider.addEventListener('input', function () { state.max = Number(slider.value); if (pOut) pOut.textContent = money(state.max); paint(); });
     var bList = document.getElementById('viewList'), bGrid = document.getElementById('viewGrid');
     bList.addEventListener('click', function () { bList.classList.add('on'); bGrid.classList.remove('on'); document.getElementById('shopList').style.display = ''; document.getElementById('shopGrid').style.display = 'none'; });
     bGrid.addEventListener('click', function () { bGrid.classList.add('on'); bList.classList.remove('on'); document.getElementById('shopList').style.display = 'none'; document.getElementById('shopGrid').style.display = 'grid'; });
